@@ -1,0 +1,397 @@
+{
+  "brumadinho": {
+    "locations": {
+      "P1": {
+        "n_passes": 44,
+        "last_pass": "2019-01-17",
+        "first_watch": {
+          "date": "2017-12-29",
+          "p": 0.5215
+        },
+        "first_warning": {
+          "date": "2018-11-18",
+          "p": 0.5135
+        },
+        "confirmed_warning": {
+          "date": "2018-11-30",
+          "p": 0.5561
+        },
+        "confirmed_critical": null,
+        "lead_days": 56,
+        "first_watch_point": {
+          "date": "2017-12-29",
+          "point": "P1",
+          "p": 0.5215
+        },
+        "first_warning_point": {
+          "date": "2018-11-18",
+          "point": "P1",
+          "p": 0.5135
+        },
+        "confirmed_warning_point": {
+          "date": "2018-11-30",
+          "point": "P1",
+          "p": 0.5561
+        },
+        "peak_p": 0.5561,
+        "peak_date": "2018-11-30",
+        "peak_level": "warning",
+        "final_p": 0.1182,
+        "final_level": "normal",
+        "final_date": "2019-01-17"
+      },
+      "P2": {
+        "n_passes": 44,
+        "last_pass": "2019-01-17",
+        "first_watch": {
+          "date": "2018-01-22",
+          "p": 0.5255
+        },
+        "first_warning": {
+          "date": "2018-07-09",
+          "p": 0.5819
+        },
+        "confirmed_warning": null,
+        "confirmed_critical": null,
+        "lead_days": null,
+        "first_watch_point": {
+          "date": "2018-01-22",
+          "point": "P2",
+          "p": 0.5255
+        },
+        "first_warning_point": {
+          "date": "2018-07-09",
+          "point": "P2",
+          "p": 0.5819
+        },
+        "confirmed_warning_point": null,
+        "peak_p": 0.7162,
+        "peak_date": "2018-11-18",
+        "peak_level": "critical",
+        "final_p": 0.2555,
+        "final_level": "normal",
+        "final_date": "2019-01-17"
+      },
+      "P3": {
+        "n_passes": 44,
+        "last_pass": "2019-01-17",
+        "first_watch": {
+          "date": "2018-10-13",
+          "p": 0.4634
+        },
+        "first_warning": {
+          "date": "2019-01-05",
+          "p": 0.5567
+        },
+        "confirmed_warning": {
+          "date": "2019-01-17",
+          "p": 0.7808
+        },
+        "confirmed_critical": null,
+        "lead_days": 8,
+        "first_watch_point": {
+          "date": "2018-10-13",
+          "point": "P3",
+          "p": 0.4634
+        },
+        "first_warning_point": {
+          "date": "2019-01-05",
+          "point": "P3",
+          "p": 0.5567
+        },
+        "confirmed_warning_point": {
+          "date": "2019-01-17",
+          "point": "P3",
+          "p": 0.7808
+        },
+        "peak_p": 0.7808,
+        "peak_date": "2019-01-17",
+        "peak_level": "critical",
+        "final_p": 0.7808,
+        "final_level": "critical",
+        "final_date": "2019-01-17"
+      },
+      "P4": {
+        "n_passes": 44,
+        "last_pass": "2019-01-22",
+        "first_watch": {
+          "date": "2018-02-08",
+          "p": 0.5474
+        },
+        "first_warning": null,
+        "confirmed_warning": null,
+        "confirmed_critical": null,
+        "lead_days": null,
+        "first_watch_point": {
+          "date": "2018-02-08",
+          "point": "P4",
+          "p": 0.5474
+        },
+        "first_warning_point": null,
+        "confirmed_warning_point": null,
+        "peak_p": 0.7072,
+        "peak_date": "2018-10-18",
+        "peak_level": "watch",
+        "final_p": 0.5116,
+        "final_level": "watch",
+        "final_date": "2019-01-22"
+      },
+      "P5": {
+        "n_passes": 44,
+        "last_pass": "2019-01-22",
+        "first_watch": {
+          "date": "2017-11-28",
+          "p": 0.4891
+        },
+        "first_warning": {
+          "date": "2018-02-08",
+          "p": 0.5863
+        },
+        "confirmed_warning": null,
+        "confirmed_critical": null,
+        "lead_days": null,
+        "first_watch_point": {
+          "date": "2017-11-28",
+          "point": "P5",
+          "p": 0.4891
+        },
+        "first_warning_point": {
+          "date": "2018-02-08",
+          "point": "P5",
+          "p": 0.5863
+        },
+        "confirmed_warning_point": null,
+        "peak_p": 0.752,
+        "peak_date": "2018-03-04",
+        "peak_level": "critical",
+        "final_p": 0.4392,
+        "final_level": "normal",
+        "final_date": "2019-01-22"
+      },
+      "P6": {
+        "n_passes": 44,
+        "last_pass": "2019-01-22",
+        "first_watch": {
+          "date": "2018-05-27",
+          "p": 0.4867
+        },
+        "first_warning": {
+          "date": "2018-11-23",
+          "p": 0.5335
+        },
+        "confirmed_warning": {
+          "date": "2018-12-05",
+          "p": 0.5557
+        },
+        "confirmed_critical": null,
+        "lead_days": 51,
+        "first_watch_point": {
+          "date": "2018-05-27",
+          "point": "P6",
+          "p": 0.4867
+        },
+        "first_warning_point": {
+          "date": "2018-11-23",
+          "point": "P6",
+          "p": 0.5335
+        },
+        "confirmed_warning_point": {
+          "date": "2018-12-05",
+          "point": "P6",
+          "p": 0.5557
+        },
+        "peak_p": 0.702,
+        "peak_date": "2018-07-14",
+        "peak_level": "warning",
+        "final_p": 0.0482,
+        "final_level": "normal",
+        "final_date": "2019-01-22"
+      }
+    },
+    "first_watch": {
+      "date": "2017-11-28",
+      "point": "P5",
+      "p": 0.4891
+    },
+    "first_warning": {
+      "date": "2018-02-08",
+      "point": "P5",
+      "p": 0.5863
+    },
+    "first_confirmed_warning": {
+      "date": "2018-11-30",
+      "point": "P1",
+      "p": 0.5561
+    },
+    "final_site": {
+      "p": 0.7808,
+      "point": "P3",
+      "level": "critical"
+    }
+  },
+  "sul_superior": {
+    "locations": {
+      "W": {
+        "n_passes": 58,
+        "last_pass": "2019-06-10",
+        "first_watch": {
+          "date": "2018-10-25",
+          "p": 0.4622
+        },
+        "first_warning": null,
+        "confirmed_warning": null,
+        "confirmed_critical": null,
+        "lead_days": null,
+        "first_watch_point": {
+          "date": "2018-10-25",
+          "point": "W",
+          "p": 0.4622
+        },
+        "first_warning_point": null,
+        "confirmed_warning_point": null,
+        "peak_p": 0.4701,
+        "peak_date": "2018-11-30",
+        "peak_level": "watch",
+        "final_p": 0.0075,
+        "final_level": "normal",
+        "final_date": "2019-06-10"
+      },
+      "X": {
+        "n_passes": 58,
+        "last_pass": "2019-06-10",
+        "first_watch": {
+          "date": "2017-11-11",
+          "p": 0.4796
+        },
+        "first_warning": {
+          "date": "2018-02-03",
+          "p": 0.6359
+        },
+        "confirmed_warning": {
+          "date": "2019-01-17",
+          "p": 0.6528
+        },
+        "confirmed_critical": {
+          "date": "2019-01-17",
+          "p": 0.6528
+        },
+        "lead_days": null,
+        "first_watch_point": {
+          "date": "2017-11-11",
+          "point": "X",
+          "p": 0.4796
+        },
+        "first_warning_point": {
+          "date": "2018-02-03",
+          "point": "X",
+          "p": 0.6359
+        },
+        "confirmed_warning_point": {
+          "date": "2019-01-17",
+          "point": "X",
+          "p": 0.6528
+        },
+        "peak_p": 0.6733,
+        "peak_date": "2019-01-05",
+        "peak_level": "critical",
+        "final_p": 0.2854,
+        "final_level": "normal",
+        "final_date": "2019-06-10"
+      },
+      "Y": {
+        "n_passes": 58,
+        "last_pass": "2019-06-10",
+        "first_watch": {
+          "date": "2017-10-18",
+          "p": 0.4784
+        },
+        "first_warning": {
+          "date": "2018-11-18",
+          "p": 0.7758
+        },
+        "confirmed_warning": null,
+        "confirmed_critical": null,
+        "lead_days": null,
+        "first_watch_point": {
+          "date": "2017-10-18",
+          "point": "Y",
+          "p": 0.4784
+        },
+        "first_warning_point": {
+          "date": "2018-11-18",
+          "point": "Y",
+          "p": 0.7758
+        },
+        "confirmed_warning_point": null,
+        "peak_p": 0.7758,
+        "peak_date": "2018-11-18",
+        "peak_level": "critical",
+        "final_p": 0.1772,
+        "final_level": "normal",
+        "final_date": "2019-06-10"
+      },
+      "Z": {
+        "n_passes": 58,
+        "last_pass": "2019-06-10",
+        "first_watch": {
+          "date": "2017-11-11",
+          "p": 0.5518
+        },
+        "first_warning": {
+          "date": "2018-02-03",
+          "p": 0.6784
+        },
+        "confirmed_warning": {
+          "date": "2018-10-25",
+          "p": 0.6287
+        },
+        "confirmed_critical": {
+          "date": "2018-10-25",
+          "p": 0.6287
+        },
+        "lead_days": null,
+        "first_watch_point": {
+          "date": "2017-11-11",
+          "point": "Z",
+          "p": 0.5518
+        },
+        "first_warning_point": {
+          "date": "2018-02-03",
+          "point": "Z",
+          "p": 0.6784
+        },
+        "confirmed_warning_point": {
+          "date": "2018-10-25",
+          "point": "Z",
+          "p": 0.6287
+        },
+        "peak_p": 0.6784,
+        "peak_date": "2018-02-03",
+        "peak_level": "critical",
+        "final_p": 0.1687,
+        "final_level": "normal",
+        "final_date": "2019-06-10"
+      }
+    },
+    "first_watch": {
+      "date": "2017-10-18",
+      "point": "Y",
+      "p": 0.4784
+    },
+    "first_warning": {
+      "date": "2018-02-03",
+      "point": "Z",
+      "p": 0.6784
+    },
+    "first_confirmed_warning": {
+      "date": "2018-10-25",
+      "point": "Z",
+      "p": 0.6287
+    },
+    "final_site": {
+      "p": 0.2854,
+      "point": "X",
+      "level": "normal"
+    }
+  }
+}

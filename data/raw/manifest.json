@@ -1,0 +1,33 @@
+{
+  "dataset": "Additional Data for \"Advanced analysis of satellite data reveals ground deformation precursors to the Brumadinho Tailings Dam collapse\".",
+  "doi": "10.17632/pf9x7375vd.1",
+  "license": "CC BY 4.0",
+  "source": "https://data.mendeley.com/datasets/pf9x7375vd/1",
+  "files": {
+    "brumadinho_insar.xlsx": {
+      "bytes": 103444,
+      "sha256": "b8f3546d6f092b2c34c25a64c0ef44c6c9a11414dbb8d4e1cf9886b32339d4ee",
+      "source_file_id": "5a04fc18-13d4-46d2-b299-3b80d5996b41"
+    },
+    "brumadinho_published_analysis.xlsx": {
+      "bytes": 21388,
+      "sha256": "dc7a5b13e300fbe0b11cebfad75225872e78387d8cb3ea265c6991a4f9f3aee9",
+      "source_file_id": "d7caab9b-ba36-4aef-bcc8-ab1ff92cae67"
+    },
+    "rainfall_cercadinho.xlsx": {
+      "bytes": 25481,
+      "sha256": "8aef8e2b42f44d83ad708df315656c8914774e70ad1b8492e2c7dcfdf0312ed1",
+      "source_file_id": "9ada394c-60d8-4772-8676-d39e303a5f1b"
+    },
+    "rainfall_rola_moca.xlsx": {
+      "bytes": 24024,
+      "sha256": "6063a9c2e09cd8eb9bd8027b34dc92e290527abae3163eb2af459dfacfd3e227",
+      "source_file_id": "69c69179-bccd-4768-a28a-bef6ac11600f"
+    },
+    "sul_superior_insar.xlsx": {
+      "bytes": 215243,
+      "sha256": "1647c1a266b023f4c7ad1d6c9d9818cdeebdf38b3cd78465bdd802eff8c92a68",
+      "source_file_id": "ffebb5b1-89f6-47e7-a047-a5f9dc95640f"
+    }
+  }
+}

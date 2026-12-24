@@ -1,0 +1,269 @@
+{
+  "test": {
+    "n_rows": 6572,
+    "n_fail_scenarios": 300,
+    "n_benign_scenarios": 250,
+    "prevalence": 0.2737370663420572
+  },
+  "calibration": {
+    "pred": [
+      0.008762144451512523,
+      0.037115422541101575,
+      0.10429585912929373,
+      0.18349579401813892,
+      0.26042268900025684,
+      0.3248137874333276,
+      0.3795770572920448,
+      0.4339550140546163,
+      0.4979758241609909,
+      0.6054077104967461
+    ],
+    "observed": [
+      0.0,
+      0.015197568389057751,
+      0.0669710806697108,
+      0.1613394216133942,
+      0.2800608828006088,
+      0.30441400304414,
+      0.395738203957382,
+      0.4170471841704718,
+      0.4733637747336377,
+      0.624048706240487
+    ],
+    "count": [
+      658,
+      658,
+      657,
+      657,
+      657,
+      657,
+      657,
+      657,
+      657,
+      657
+    ]
+  },
+  "metrics": {
+    "model": {
+      "auroc": 0.7880415674280482,
+      "ap": 0.5496243009080038,
+      "brier": 0.15845896246673807,
+      "ece": 0.020650498347527257
+    },
+    "logistic": {
+      "auroc": 0.6581958200816223,
+      "ap": 0.3482581451272526,
+      "brier": 0.19407109125296307,
+      "ece": 0.0519076612968426
+    },
+    "physics": {
+      "auroc": 0.5574122411512694,
+      "ap": 0.319315404883041,
+      "brier": null,
+      "ece": null
+    }
+  },
+  "events": {
+    "failure_sustained_recall": 0.13666666666666666,
+    "failure_any_recall": 0.39666666666666667,
+    "benign_sustained_rate": 0.044,
+    "benign_any_rate": 0.212,
+    "median_lead_days": 14,
+    "critical_sustained_recall": 0.07666666666666666,
+    "critical_any_recall": 0.26666666666666666,
+    "benign_critical_sustained_rate": 0.004
+  },
+  "cal_events": {
+    "failure_sustained_recall": 0.13333333333333333,
+    "failure_any_recall": 0.41,
+    "benign_sustained_rate": 0.072,
+    "benign_any_rate": 0.18,
+    "median_lead_days": 9,
+    "critical_sustained_recall": 0.06333333333333334,
+    "critical_any_recall": 0.2833333333333333,
+    "benign_critical_sustained_rate": 0.016
+  },
+  "thresholds": {
+    "watch": 0.46,
+    "warning": 0.51,
+    "critical": 0.59,
+    "r2_min": 0.6,
+    "tf_min": 0,
+    "tf_max": 90,
+    "min_points": 4,
+    "confirm_passes": 2,
+    "quiet_budget_warning": 0.08,
+    "quiet_budget_critical": 0.02,
+    "horizon_days": 90
+  },
+  "importance": [
+    {
+      "feature": "vel_long",
+      "label": "4-month velocity",
+      "drop": 0.15989103876964939
+    },
+    {
+      "feature": "rate_change",
+      "label": "Rate change vs prior window",
+      "drop": 0.12548524473077874
+    },
+    {
+      "feature": "rate_recent",
+      "label": "Recent displacement rate",
+      "drop": 0.026404328256588117
+    },
+    {
+      "feature": "vel_ratio",
+      "label": "Speed / long-run speed",
+      "drop": 0.022663655249838044
+    },
+    {
+      "feature": "vel_delta",
+      "label": "Speed above trend",
+      "drop": 0.016059913205646186
+    },
+    {
+      "feature": "iv_n",
+      "label": "1/v points (local quadratic)",
+      "drop": 0.01572484492434349
+    },
+    {
+      "feature": "rain_60",
+      "label": "Rain, last 60 days",
+      "drop": 0.014917793866317641
+    },
+    {
+      "feature": "pix_agree",
+      "label": "Pixel agreement",
+      "drop": 0.011086447529316423
+    },
+    {
+      "feature": "iv6_slope",
+      "label": "1/v slope (6-pass slope)",
+      "drop": 0.010704645866126258
+    },
+    {
+      "feature": "vel_short",
+      "label": "Recent smoothed speed",
+      "drop": 0.008373575986429627
+    },
+    {
+      "feature": "iv4_slope",
+      "label": "1/v slope (4-pass slope)",
+      "drop": 0.00624526323481404
+    },
+    {
+      "feature": "rain_30",
+      "label": "Rain, last 30 days",
+      "drop": 0.005579026014749873
+    },
+    {
+      "feature": "iv6_tf_days",
+      "label": "1/v time-to-zero (6-pass)",
+      "drop": 0.004873806650822783
+    },
+    {
+      "feature": "iv4_tf_days",
+      "label": "1/v time-to-zero (4-pass)",
+      "drop": 0.004535802123153632
+    },
+    {
+      "feature": "iv6_n",
+      "label": "1/v points (6-pass)",
+      "drop": 0.004229200124583572
+    },
+    {
+      "feature": "iv6_r2",
+      "label": "1/v fit (6-pass slope)",
+      "drop": 0.0035210625745412116
+    },
+    {
+      "feature": "iv_r2",
+      "label": "1/v fit (local quadratic)",
+      "drop": 0.0027475193693451416
+    },
+    {
+      "feature": "iv_slope",
+      "label": "1/v slope (local quadratic)",
+      "drop": 0.0027079755187738495
+    },
+    {
+      "feature": "iv4_r2",
+      "label": "1/v fit (4-pass slope)",
+      "drop": 0.002290535940027779
+    },
+    {
+      "feature": "iv4_n",
+      "label": "1/v points (4-pass)",
+      "drop": 0.0016331369858324507
+    },
+    {
+      "feature": "rain_14",
+      "label": "Rain, last 14 days",
+      "drop": 0.0010781738954900681
+    },
+    {
+      "feature": "accel",
+      "label": "Acceleration (curvature)",
+      "drop": 0.0
+    },
+    {
+      "feature": "iv_tf_days",
+      "label": "1/v time-to-zero (local quadratic)",
+      "drop": 0.0
+    },
+    {
+      "feature": "pix_se",
+      "label": "Pixel standard error",
+      "drop": 0.0
+    },
+    {
+      "feature": "drift_snr",
+      "label": "Signal-to-noise of drift",
+      "drop": 0.0
+    },
+    {
+      "feature": "wet_season",
+      "label": "Wet season indicator",
+      "drop": 0.0
+    }
+  ],
+  "reference": {
+    "vel_short_q50": 0.02728976904602962,
+    "vel_short_q95": 0.15705908933576176,
+    "vel_delta_q50": -0.0027044138075943344,
+    "vel_delta_q95": 0.1114699557748211,
+    "pix_agree_q50": 0.5555555555555556,
+    "pix_agree_q95": 0.8888888888888888,
+    "drift_snr_q50": 0.5055423055320514,
+    "drift_snr_q95": 4.108024321757842,
+    "rain_30_q50": 61.8,
+    "rain_30_q95": 350.0
+  },
+  "training": {
+    "train": {
+      "rows": 16317,
+      "failure_scenarios": 800,
+      "benign_scenarios": 600
+    },
+    "cal": {
+      "rows": 6495,
+      "failure_scenarios": 300,
+      "benign_scenarios": 250
+    },
+    "test": {
+      "rows": 6572,
+      "failure_scenarios": 300,
+      "benign_scenarios": 250
+    }
+  },
+  "model": {
+    "name": "Physics-informed gradient-boosted ensemble",
+    "members": 5,
+    "features": 26,
+    "calibration": "Platt (sigmoid)",
+    "positive_weight": 1.8,
+    "member_fraction": 0.8,
+    "calibration_kind": "platt"
+  }
+}

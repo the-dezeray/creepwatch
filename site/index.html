@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CreepWatch turns satellite InSAR and rainfall into a transparent, backtested early-warning signal for tailings dams.">
+  <meta name="theme-color" content="#07121b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>CreepWatch — From millimetres to lead time</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="CreepWatch home">
+    <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="2" width="32" height="32" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 24c5 0 5-12 10-12s5 8 10 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="28" cy="20" r="2.8" fill="currentColor"/></svg>
+    <span class="brand-text"><strong>CreepWatch</strong><small>millimetres → lead time</small></span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#replay">Replay</a>
+    <a href="#backtest">Backtest</a>
+    <a href="#method">Method</a>
+    <a href="#data">Data</a>
+  </nav>
+  <span class="proto-badge">Research prototype</span>
+</header>
+
+<main id="main">
+  <section class="hero wrap" id="top">
+    <div class="hero-copy">
+      <p class="eyebrow">Real InSAR · Physics-informed ML · Causal replay</p>
+      <h1>From millimetres<br><span class="grad">to lead time.</span></h1>
+      <p class="lede">CreepWatch turns satellite ground motion and rainfall into a transparent early-warning signal for tailings dams — then asks a harder question: <em>what could have been known, and when?</em></p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#replay">Replay Brumadinho</a>
+        <a class="btn ghost" href="#method">How it works</a>
+      </div>
+      <ul class="hero-facts" aria-label="Project facts">
+        <li><b>34,620</b><span>pixel observations</span></li>
+        <li><b>10</b><span>monitoring points</span></li>
+        <li><b>0</b><span>real event rows in training</span></li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 540 430" role="presentation">
+        <defs>
+          <linearGradient id="artPanel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#122b3a"/><stop offset="1" stop-color="#081521"/></linearGradient>
+          <linearGradient id="artArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55e6c4" stop-opacity=".34"/><stop offset="1" stop-color="#55e6c4" stop-opacity="0"/></linearGradient>
+          <linearGradient id="artLine" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7fc7ff"/><stop offset=".55" stop-color="#55e6c4"/><stop offset="1" stop-color="#ffaa5c"/></linearGradient>
+        </defs>
+        <rect x="26" y="20" width="488" height="392" rx="26" fill="url(#artPanel)" stroke="rgba(164,196,214,.18)"/>
+        <g fill="rgba(164,196,214,.22)">
+          <circle cx="64" cy="76" r="1.2"/><circle cx="104" cy="76" r="1.2"/><circle cx="144" cy="76" r="1.2"/><circle cx="184" cy="76" r="1.2"/><circle cx="224" cy="76" r="1.2"/><circle cx="264" cy="76" r="1.2"/><circle cx="304" cy="76" r="1.2"/><circle cx="344" cy="76" r="1.2"/><circle cx="384" cy="76" r="1.2"/><circle cx="424" cy="76" r="1.2"/><circle cx="464" cy="76" r="1.2"/>
+          <circle cx="64" cy="112" r="1.2"/><circle cx="104" cy="112" r="1.2"/><circle cx="144" cy="112" r="1.2"/><circle cx="184" cy="112" r="1.2"/><circle cx="224" cy="112" r="1.2"/><circle cx="264" cy="112" r="1.2"/><circle cx="304" cy="112" r="1.2"/><circle cx="344" cy="112" r="1.2"/><circle cx="384" cy="112" r="1.2"/><circle cx="424" cy="112" r="1.2"/><circle cx="464" cy="112" r="1.2"/>
+          <circle cx="64" cy="148" r="1.2"/><circle cx="104" cy="148" r="1.2"/><circle cx="144" cy="148" r="1.2"/><circle cx="184" cy="148" r="1.2"/><circle cx="224" cy="148" r="1.2"/><circle cx="264" cy="148" r="1.2"/><circle cx="304" cy="148" r="1.2"/><circle cx="344" cy="148" r="1.2"/><circle cx="384" cy="148" r="1.2"/><circle cx="424" cy="148" r="1.2"/><circle cx="464" cy="148" r="1.2"/>
+          <circle cx="64" cy="184" r="1.2"/><circle cx="104" cy="184" r="1.2"/><circle cx="144" cy="184" r="1.2"/><circle cx="184" cy="184" r="1.2"/><circle cx="224" cy="184" r="1.2"/><circle cx="264" cy="184" r="1.2"/><circle cx="304" cy="184" r="1.2"/><circle cx="344" cy="184" r="1.2"/><circle cx="384" cy="184" r="1.2"/><circle cx="424" cy="184" r="1.2"/><circle cx="464" cy="184" r="1.2"/>
+          <circle cx="64" cy="220" r="1.2"/><circle cx="104" cy="220" r="1.2"/><circle cx="144" cy="220" r="1.2"/><circle cx="184" cy="220" r="1.2"/><circle cx="224" cy="220" r="1.2"/><circle cx="264" cy="220" r="1.2"/><circle cx="304" cy="220" r="1.2"/><circle cx="344" cy="220" r="1.2"/><circle cx="384" cy="220" r="1.2"/><circle cx="424" cy="220" r="1.2"/><circle cx="464" cy="220" r="1.2"/>
+          <circle cx="64" cy="256" r="1.2"/><circle cx="104" cy="256" r="1.2"/><circle cx="144" cy="256" r="1.2"/><circle cx="184" cy="256" r="1.2"/><circle cx="224" cy="256" r="1.2"/><circle cx="264" cy="256" r="1.2"/><circle cx="304" cy="256" r="1.2"/><circle cx="344" cy="256" r="1.2"/><circle cx="384" cy="256" r="1.2"/><circle cx="424" cy="256" r="1.2"/><circle cx="464" cy="256" r="1.2"/>
+          <circle cx="64" cy="292" r="1.2"/><circle cx="104" cy="292" r="1.2"/><circle cx="144" cy="292" r="1.2"/><circle cx="184" cy="292" r="1.2"/><circle cx="224" cy="292" r="1.2"/><circle cx="264" cy="292" r="1.2"/><circle cx="304" cy="292" r="1.2"/><circle cx="344" cy="292" r="1.2"/><circle cx="384" cy="292" r="1.2"/><circle cx="424" cy="292" r="1.2"/><circle cx="464" cy="292" r="1.2"/>
+          <circle cx="64" cy="328" r="1.2"/><circle cx="104" cy="328" r="1.2"/><circle cx="144" cy="328" r="1.2"/><circle cx="184" cy="328" r="1.2"/><circle cx="224" cy="328" r="1.2"/><circle cx="264" cy="328" r="1.2"/><circle cx="304" cy="328" r="1.2"/><circle cx="344" cy="328" r="1.2"/><circle cx="384" cy="328" r="1.2"/><circle cx="424" cy="328" r="1.2"/><circle cx="464" cy="328" r="1.2"/>
+        </g>
+        <text x="58" y="58" fill="#7f98a8" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2">CAUSAL RISK · ILLUSTRATIVE</text>
+        <line x1="64" y1="122" x2="478" y2="122" stroke="rgba(255,115,115,.35)" stroke-dasharray="4 7"/><text x="478" y="114" text-anchor="end" fill="#ff8f8f" font-family="JetBrains Mono, monospace" font-size="9">critical</text>
+        <line x1="64" y1="176" x2="478" y2="176" stroke="rgba(255,170,92,.32)" stroke-dasharray="4 7"/><text x="478" y="168" text-anchor="end" fill="#ffbd7f" font-family="JetBrains Mono, monospace" font-size="9">warning</text>
+        <line x1="64" y1="230" x2="478" y2="230" stroke="rgba(243,207,106,.28)" stroke-dasharray="4 7"/><text x="478" y="222" text-anchor="end" fill="#f3cf6a" font-family="JetBrains Mono, monospace" font-size="9">watch</text>
+        <path d="M64 367 C118 360 138 368 170 352 C204 336 220 346 250 322 C280 300 292 310 320 282 C352 250 370 250 394 198 C410 164 426 142 456 100 L456 368 Z" fill="url(#artArea)"/>
+        <path d="M64 367 C118 360 138 368 170 352 C204 336 220 346 250 322 C280 300 292 310 320 282 C352 250 370 250 394 198 C410 164 426 142 456 100" fill="none" stroke="url(#artLine)" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="320" cy="282" r="4.5" fill="#0b1a26" stroke="#55e6c4" stroke-width="2.4"/>
+        <circle cx="394" cy="198" r="4.5" fill="#0b1a26" stroke="#ffaa5c" stroke-width="2.4"/>
+        <circle cx="456" cy="100" r="6" fill="#ff7373"/>
+        <circle cx="456" cy="100" r="12" fill="none" stroke="rgba(255,115,115,.35)" stroke-width="1.4"/>
+        <line x1="456" y1="84" x2="456" y2="368" stroke="rgba(255,115,115,.24)" stroke-dasharray="3 6"/>
+        <rect x="382" y="52" width="98" height="28" rx="14" fill="rgba(255,115,115,.12)" stroke="rgba(255,115,115,.35)"/>
+        <text x="431" y="70" text-anchor="middle" fill="#ffd0d0" font-family="JetBrains Mono, monospace" font-size="9.5">TWO-PASS ALERT</text>
+        <rect x="196" y="298" width="132" height="50" rx="12" fill="rgba(8,20,30,.86)" stroke="rgba(164,196,214,.18)"/>
+        <text x="210" y="318" fill="#8da3b1" font-family="JetBrains Mono, monospace" font-size="8.5">EVIDENCE ARRIVES</text>
+        <text x="210" y="336" fill="#edf4f8" font-family="Manrope, sans-serif" font-weight="700" font-size="13">mm → lead time</text>
+        <text x="58" y="394" fill="#6f8796" font-family="JetBrains Mono, monospace" font-size="9">DECISION DATE →</text>
+      </svg>
+      <span class="art-note">schematic illustration, not real results</span>
+    </div>
+  </section>
+
+  <section class="section wrap" id="replay">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">01 · Causal replay</p>
+        <h2>Watch the evidence arrive.</h2>
+      </div>
+      <p class="section-sub">At every satellite pass, CreepWatch sees only data available on or before that date. Scrub the timeline, or press play.</p>
+    </div>
+
+    <div class="console">
+      <div class="console-top">
+        <div class="site-switch" role="group" aria-label="Choose site">
+          <button class="seg active" type="button" data-site="brumadinho">Brumadinho · labelled collapse</button>
+          <button class="seg" type="button" data-site="sul_superior">Sul Superior · external check</button>
+        </div>
+        <div class="replay-controls">
+          <button class="btn small primary" type="button" id="playBtn">Replay from start</button>
+          <div class="date-control">
+            <div class="date-readout"><span>Decision date</span><output id="dateOut" for="dateSlider">—</output></div>
+            <input type="range" id="dateSlider" min="0" max="0" value="0" step="1" aria-label="Decision date">
+          </div>
+        </div>
+      </div>
+      <p class="replay-note" id="replayNote">—</p>
+
+      <div class="console-grid">
+        <article class="panel schematic-panel">
+          <div class="panel-head">
+            <div><p class="mini-label">Dam overview</p><h3 id="siteName">—</h3></div>
+            <span class="status-pill" id="siteStatus" data-level="normal">—</span>
+          </div>
+          <div class="site-risk-row">
+            <div>
+              <span class="stat-label">Site alert <em>most advanced point</em></span>
+              <div class="big-number" id="siteRisk">—</div>
+            </div>
+            <div class="risk-meta">
+              <span id="siteRiskRange">—</span>
+              <small id="siteRiskPoint">90-day risk score of the most advanced alert</small>
+            </div>
+          </div>
+          <div class="schematic-wrap">
+            <svg class="dam-svg" id="damSvg" viewBox="0 0 620 380" role="img" aria-label="Illustrative plan view of a tailings dam with monitoring points">
+              <defs>
+                <linearGradient id="beachGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(85,230,196,.17)"/><stop offset="1" stop-color="rgba(85,230,196,.035)"/></linearGradient>
+                <linearGradient id="wallGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9c9d3"/><stop offset="1" stop-color="#61798a"/></linearGradient>
+                <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="10" stroke="rgba(255,255,255,.06)" stroke-width="1"/></pattern>
+              </defs>
+              <rect x="18" y="18" width="584" height="344" rx="22" fill="rgba(4,13,21,.35)" stroke="rgba(164,196,214,.13)"/>
+              <path class="terrain-line" d="M42 94 C134 52 240 62 322 110 S488 154 580 98"/>
+              <path class="terrain-line" d="M40 282 C124 326 256 332 366 288 S512 268 582 306"/>
+              <path class="beach-fill" d="M54 130 C118 84 214 88 270 126 C318 158 348 120 396 139 C404 195 380 277 312 306 C230 338 120 302 83 248 C62 217 46 168 54 130 Z"/>
+              <path d="M54 130 C118 84 214 88 270 126 C318 158 348 120 396 139 C404 195 380 277 312 306 C230 338 120 302 83 248 C62 217 46 168 54 130 Z" fill="url(#hatch)"/>
+              <path class="wall-band" d="M421 116 C442 159 443 247 406 300 L455 322 C493 263 498 158 471 97 Z"/>
+              <path d="M421 116 C442 159 443 247 406 300" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2" stroke-linecap="round"/>
+              <path class="water-line" d="M512 150 C532 162 544 178 550 198"/>
+              <path class="water-line" d="M526 132 C548 146 560 162 566 182" opacity=".55"/>
+              <text x="86" y="288" class="wall-note">TAILINGS BEACH</text>
+              <text x="468" y="232" transform="rotate(-67 468 232)" text-anchor="middle" class="wall-note">DAM WALL</text>
+              <text x="512" y="266" class="wall-note">DOWNSTREAM</text>
+              <text x="36" y="346" class="wall-note">SCHEMATIC · NOT TO SCALE · NO SURVEYED COORDINATES</text>
+              <circle cx="566" cy="58" r="4" fill="none" stroke="rgba(164,196,214,.45)"/><path d="M566 48v-5m0 30v-5m10-10h5m-30 0h5" stroke="rgba(164,196,214,.45)" stroke-width="1.2"/>
+            </svg>
+            <div class="point-layer" id="pointLayer"></div>
+          </div>
+          <div class="point-strip" id="pointStrip"></div>
+        </article>
+
+        <article class="panel detail-panel">
+          <div class="panel-head">
+            <div><p class="mini-label" id="pointEyebrow">Selected point</p><h3 id="pointName">—</h3></div>
+            <span class="status-pill" id="pointStatus" data-level="normal">—</span>
+          </div>
+          <div class="detail-top">
+            <div>
+              <div class="big-number" id="pointP">—</div>
+              <span class="stat-label">90-day risk score <em id="pointRange">—</em></span>
+            </div>
+            <div class="point-meta">
+              <div><span>Latest pass</span><b id="pointPassDate">—</b></div>
+              <div><span>Motion to date</span><b id="pointMotion">—</b></div>
+              <div><span>Pixel agreement</span><b id="pointAgree">—</b></div>
+            </div>
+          </div>
+          <div class="forecast-box" id="forecastBox" data-state="none">
+            <p class="mini-label">Kinematic timing <span class="hint">inverse-velocity zero-crossing</span></p>
+            <div class="forecast-main" id="forecastMain">—</div>
+            <div class="forecast-sub" id="forecastSub">—</div>
+          </div>
+          <div class="evidence">
+            <div class="evidence-head">
+              <p class="mini-label">What is driving the score</p>
+              <span class="hint">relative to synthetic benign ground</span>
+            </div>
+            <div class="drivers" id="drivers"></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="charts-grid">
+        <article class="panel chart-card">
+          <div class="panel-head">
+            <div><p class="mini-label">Ground motion</p><h3>Toward failure <span class="unit">mm</span></h3></div>
+            <span class="legend-dot" id="motionLegend">Selected point</span>
+          </div>
+          <div class="chart-wrap"><canvas id="motionChart" aria-label="Cumulative ground motion up to the selected date"></canvas></div>
+          <p class="fineprint">Cumulative line-of-sight displacement in the failure direction, from that track's passes. Shaded band: ±1 standard error across pixels at each pass.</p>
+        </article>
+        <article class="panel chart-card">
+          <div class="panel-head">
+            <div><p class="mini-label">Causal risk</p><h3>90-day risk score</h3></div>
+            <span class="threshold-legend" id="thresholdLegend">—</span>
+          </div>
+          <div class="chart-wrap"><canvas id="riskChart" aria-label="Risk score over time up to the selected date"></canvas></div>
+          <p class="fineprint">Ensemble median; shaded band is the 10–90% spread across five calibrated members. Dashed lines mark the frozen thresholds. <span id="riskEventNote"></span></p>
+        </article>
+      </div>
+
+      <div class="milestones" id="milestones"></div>
+      <p class="method-hook">Scores are calibrated against physics-based synthetic worlds — never trained on Brumadinho. <a href="#method">Read the method ↓</a></p>
+    </div>
+  </section>
+
+  <section class="section wrap" id="backtest">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">02 · Backtest &amp; evidence</p>
+        <h2>What would it have said — and when?</h2>
+      </div>
+      <p class="section-sub">Brumadinho is a case study, not a training set. The synthetic benchmark shows how the detector behaves when the answer is known.</p>
+    </div>
+
+    <div class="backtest-grid">
+      <article class="panel">
+        <div class="panel-head">
+          <div><p class="mini-label">Brumadinho · lead time</p><h3>First sustained warning, by point</h3></div>
+          <span class="pill-neutral">Collapse · 25 Jan 2019</span>
+        </div>
+        <div id="leadTable" aria-live="polite"></div>
+        <p class="fineprint">A warning is <b>confirmed</b> on the second consecutive usable pass at Warning or Critical. Lead time counts from confirmation to 25 January 2019. No Brumadinho row enters training, calibration, or threshold selection.</p>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div><p class="mini-label">Synthetic benchmark · held-out worlds</p><h3>Does physics + ML beat the baselines?</h3></div>
+          <span class="pill-neutral" id="benchRows">—</span>
+        </div>
+        <div id="benchTable"></div>
+        <div class="bench-split">
+          <div>
+            <p class="mini-label">Calibration · test worlds</p>
+            <div class="chart-wrap small"><canvas id="calChart" aria-label="Reliability diagram: predicted risk versus observed frequency"></canvas></div>
+          </div>
+          <div>
+            <p class="mini-label">Event-level behaviour · test worlds</p>
+            <div class="stat-stack" id="eventStats"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel wide">
+        <div class="panel-head">
+          <div><p class="mini-label">Model behaviour</p><h3>What the ensemble leans on</h3></div>
+          <span class="hint">permutation importance · drop in average precision</span>
+        </div>
+        <div class="importance-grid" id="importanceBars"></div>
+      </article>
+
+      <article class="panel wide" id="data">
+        <div class="panel-head">
+          <div><p class="mini-label">External check · no labels</p><h3>Sul Superior: a different dam, frozen model</h3></div>
+          <button class="btn small ghost" type="button" id="openSulBtn">Open in replay →</button>
+        </div>
+        <p class="section-sub tight" id="sulNote">—</p>
+        <div class="cards-row" id="sulCards"></div>
+        <p class="fineprint">Sul Superior did not fail during this observation window, but it was not a stable control either. With no outcome label we report what the frozen model says; we do not score it. Point W moves in the opposite line-of-sight direction, so its score should not be read as stability without a site-specific sign convention. Schematic positions are illustrative; the public data carry no coordinates.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section wrap method-section" id="method">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">03 · Method &amp; limits</p>
+        <h2>Built to be questioned.</h2>
+      </div>
+      <p class="section-sub">Four steps, one physical anchor, and a short list of things this prototype is not.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step" data-step="1">
+        <p class="mini-label">Observe</p>
+        <h3>Only what was known then</h3>
+        <p>Pixel-level InSAR becomes a centre, a pixel standard error and spatial agreement. Daily rainfall becomes 14/30/60-day antecedent sums. Every feature at a pass uses earlier passes only.</p>
+      </div>
+      <div class="step" data-step="2">
+        <p class="mini-label">Physics</p>
+        <h3>Slow creep leaves a fingerprint</h3>
+        <p>Velocity, acceleration and inverse-velocity fits at three smoothings. Approaching failure, 1/v bends toward zero; timing is reported only when a fit is credible, never forced.</p>
+      </div>
+      <div class="step" data-step="3">
+        <p class="mini-label">Learn</p>
+        <h3>Synthetic worlds, real priors</h3>
+        <p>Tertiary creep scenarios and benign lookalikes — consolidation, steady creep, storm transients, decelerating creep, steps — train a five-member gradient-boosted ensemble with calibrated risk.</p>
+      </div>
+      <div class="step" data-step="4">
+        <p class="mini-label">Decide</p>
+        <h3>Thresholds frozen before the test</h3>
+        <p>Watch, Warning and Critical score thresholds are chosen on synthetic calibration data for a false-alarm budget, then frozen. Warning and Critical also require a credible inverse-velocity fit; two consecutive passes confirm a warning. Poor data means “no call”.</p>
+      </div>
+    </div>
+
+    <div class="method-grid">
+      <article class="panel equation-card">
+        <div>
+          <p class="mini-label">The anchor</p>
+          <div class="eq mt-8"><em>1 / v(t)</em> = b₁ (t − t₀) + b₀  →  <em>t_f</em> = t₀ − b₀ / b₁ &nbsp;<small>when b₁ &lt; 0</small></div>
+          <p class="formula-note mt-10"><b>v</b> is velocity toward failure. In tertiary creep, inverse velocity falls roughly linearly to zero on the approach to collapse (Voight, 1988; Fukuzono, 1985). CreepWatch fits this line only over recent positive smoothed velocities. The risk score and the timing window are <b>separate</b> pieces of evidence — but Warning and Critical only fire when a credible inverse-velocity fit (R² ≥ 0.60, zero-crossing in 0–90 days) corroborates the score.</p>
+        </div>
+        <div>
+          <p class="mini-label">Alert policy</p>
+          <div class="policy-grid">
+            <div class="policy-item" data-level="watch"><div class="lv">Watch · <span id="polWatch">—</span></div><p>Risk score only. A prompt to look; no automatic action.</p></div>
+            <div class="policy-item" data-level="warning"><div class="lv">Warning · <span id="polWarning">—</span></div><p>Score threshold plus the kinematic gate. Escalate: inspect, add ground sensors, prepare downstream measures.</p></div>
+            <div class="policy-item" data-level="critical"><div class="lv">Critical · <span id="polCritical">—</span></div><p>Higher score plus the same gate. Treat as an emergency signal and verify with engineers immediately.</p></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel limits">
+        <p class="mini-label warn-label">What this is not</p>
+        <ul>
+          <li><b>Not an operational warning system.</b> One labelled failure and one unlabelled dam make this a case-study prototype. Real use needs geotechnical review, ground instrumentation and emergency plans.</li>
+          <li><b>Not a stability model.</b> It uses line-of-sight surface motion. Pore pressure, dam geometry, material strength and static liquefaction are not modelled.</li>
+          <li><b>Not a field probability.</b> Scores are calibrated on synthetic prevalence, not the real base rate of failure.</li>
+          <li><b>Noisy by nature.</b> Raw satellite passes are far messier than hand-picked retrospective windows; causal detection is harder than the published inverse-velocity analysis.</li>
+          <li><b>No hidden coordinates.</b> Public data contain no map coordinates, so the dam schematic is illustrative only.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="repro-grid">
+      <article class="panel">
+        <p class="mini-label">Reproduce</p>
+        <pre class="code-block"><b>pip install -e .</b>
+<b>python -m creepwatch run</b>     # data → synthetic worlds → model → replay → site
+<b>python -m pytest -q</b>          # causality, kinematics and pipeline checks
+<b>cd site &amp;&amp; python -m http.server 8000</b></pre>
+        <p class="fineprint">One command rebuilds the model, the backtest and this static site from the raw workbooks. No network is needed after installation.</p>
+      </article>
+      <article class="panel">
+        <p class="mini-label">Data, credit &amp; licences</p>
+        <ul class="credits-list">
+          <li><b>Data:</b> Grebby et al. (2020), <a href="https://doi.org/10.17632/pf9x7375vd.1" target="_blank" rel="noopener noreferrer">Mendeley Data, DOI 10.17632/pf9x7375vd.1</a>, CC BY 4.0; paper: <a href="https://doi.org/10.1038/s43247-020-00079-2" target="_blank" rel="noopener noreferrer">Communications Earth &amp; Environment 2, 2 (2021)</a>.</li>
+          <li><b>Methods:</b> Fukuzono (1985); Voight (1988); Carlà et al. (2017); the published Brumadinho inverse-velocity analysis.</li>
+          <li><b>Software:</b> Code MIT · Chart.js MIT (vendored) · Manrope &amp; JetBrains Mono under SIL OFL (self-hosted).</li>
+          <li><b>Built for:</b> Global Innovation League — Computational Science Challenge 2026.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="2" width="32" height="32" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 24c5 0 5-12 10-12s5 8 10 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="28" cy="20" r="2.8" fill="currentColor"/></svg>
+      <span>CreepWatch</span>
+    </div>
+    <p>From millimetres to lead time. A research prototype for turning satellite evidence into earlier, more honest conversations about tailings-dam risk. Remembering the 270 people who died at Brumadinho.</p>
+  </div>
+</footer>
+
+<script src="vendor/chart.umd.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
