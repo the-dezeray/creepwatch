@@ -13,21 +13,21 @@ Format: 16:9 screen recording of the live site + a short opening title card. Cal
 
 ### 0:20–0:55 — Show the product / replay
 
-**Visual:** Replay section. Show the final state, then press “Replay from start.” Let the timeline run briefly. Stop on **30 November 2018**. Select P1. Show 56% Warning, evidence bars, forecast window. Then move to **5 December 2018**, select P6 (51 days). Then go to **17 January 2019**, select P3 (Critical 78%, zero-crossing window around the actual collapse).
+**Visual:** The live console at its final replay state. Press “Replay” to restart from the first pass and let the timeline run briefly. Stop on **30 November 2018**. Select P1. Show 56% Warning, evidence bars, forecast window. Then move to **5 December 2018**, select P6 (51 days). Then go to **17 January 2019**, select P3 (Critical 78%, zero-crossing window around the actual collapse).
 
 **Voiceover:**
 “This is a causal replay. At every satellite pass, CreepWatch sees only data available up to that date. It combines smoothed ground motion, pixel agreement, rainfall and inverse-velocity fits in a five-member, calibrated ensemble. On the 30th of November 2018, P1 at the dam wall confirms a warning — 56 days before the collapse. P6 confirms on the 5th of December, 51 days ahead. On its final pass, 17 January, P3 hits Critical at 78%, and its inverse-velocity fit puts the zero crossing around the 28th of January. The real collapse came three days earlier.”
 
 ### 0:55–1:25 — Science and honesty
 
-**Visual:** Click “Backtest” in nav. Show the lead table, then the synthetic benchmark table, calibration chart and event-level stats. Briefly show P5/P2 “not confirmed” rows.
+**Visual:** Click the “Validation” tab in the app header. Show the lead table, then the synthetic benchmark table, calibration chart, event-level rates and feature-importance chart. Briefly show P5/P2 “not confirmed” rows.
 
 **Voiceover:**
 “A warning is only confirmed by two consecutive passes, and it needs a credible inverse-velocity fit. Not every flag is right: P5 and P2 had single-pass warnings that never confirmed, and the backtest shows them honestly. Brumadinho is never used to fit the model or choose thresholds. On 550 held-out synthetic worlds, the ensemble reaches an AUROC of 0.79, well above the physics rule and logistic regression. But confirmed recall is 13.7 percent against 4.4 percent false warnings. This is high-precision triage, not a guarantee.”
 
 ### 1:25–1:50 — Method and limitations
 
-**Visual:** Method section. Highlight the inverse-velocity equation and alert policy cards. Scroll to the “What this is not” list. Then briefly open Sul Superior card / replay.
+**Visual:** Click the “Method” tab. Highlight the inverse-velocity equation and alert policy table. Scroll to the “Limits” panel. Then click the “Validation” tab, use “Open in replay” on Sul Superior, and briefly show the external check.
 
 **Voiceover:**
 “The physics anchor is inverse velocity: in tertiary creep, one over velocity falls toward zero as failure approaches. We train only on synthetic worlds built from that physics plus benign lookalikes — consolidation, storms, steps and noise. Thresholds are frozen before the real replay. Sul Superior is an external, unlabelled check: the model flags movement there, but we make no accuracy claim. And this is deliberately not an operational warning system — it uses line-of-sight motion only, with no pore pressure or dam geometry.”

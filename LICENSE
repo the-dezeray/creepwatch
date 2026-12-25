@@ -21,6 +21,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 Data in `data/raw/` is licensed separately under CC BY 4.0 (see `data/README.md`).
-Vendored Chart.js is MIT licensed (see `site/vendor/Chart.js-LICENSE.md`).
-Manrope and JetBrains Mono fonts are licensed under the SIL Open Font License
-(see `site/fonts/OFL-*.txt`).
+Vendored Chart.js is MIT licensed (see `site/vendor/Chart.js-LICENSE.md`); the
+inline Lucide icon sprite is ISC licensed (see `site/vendor/LUCIDE-LICENSE.txt`).
+IBM Plex Sans and IBM Plex Mono fonts are licensed under the SIL Open Font
+License (see `site/fonts/OFL-*.txt`).

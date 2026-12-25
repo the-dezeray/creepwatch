@@ -32,7 +32,8 @@ Create `.github/workflows/pages.yml` that uploads `site/` as the Pages artifact 
 
 ### Smoke test the live URL
 
-- Open the URL in a private window. The replay must load, charts must draw, the Brumadinho lead table must show **P1 56 days**, **P6 51 days**, **P3 8 days**.
+- Open the URL in a private window. The Replay workspace loads with the two charts drawn and the icon tab strip (`Replay`, `Validation`, `Method`) working.
+- Click **Validation**: the Brumadinho lead table must show **P1 56 days**, **P6 51 days**, **P3 8 days**; the calibration and importance charts render.
 - Browser console should be clean; no requests should go to third-party domains.
 - Check the response headers include `content-security-policy`, `x-content-type-options: nosniff`, `referrer-policy: no-referrer`.
 
@@ -48,12 +49,12 @@ ArgosX Pro scans take 60–90 minutes and **must start before submissions close*
 
 ## 4. Devpost submission fields
 
-- **Repository:** `https://github.com/<account>/creepwatch`
+- **Repository:** `https://github.com/the-dezeray/creepwatch`
 - **Live demo:** `https://<project>.pages.dev`
 - **Video:** upload the 2–3 minute screen recording following `docs/PITCH_SCRIPT.md`; set visibility to public/unlisted as allowed.
-- **Submission copy:** paste from `docs/DEVPOST.md`; replace the three placeholder links.
-- **Thumbnail / gallery:** use `docs/screenshots/01-hero.png`, `02-replay.png`, `03-backtest.png`, `04-method.png`.
-- **Built with:** Python, scikit-learn, pandas, numpy, openpyxl, Chart.js, JavaScript, HTML/CSS, pytest.
+- **Submission copy:** paste from `docs/DEVPOST.md`; replace the placeholder links.
+- **Thumbnail / gallery:** use `docs/screenshots/01-hero.png`, `02-replay.png`, `03-backtest.png`, `04-method.png`, `05-confirmed-warning.png`, `06-mobile.png`.
+- **Built with:** Python, scikit-learn, pandas, numpy, openpyxl, Chart.js, Lucide icons, JavaScript, HTML/CSS, pytest.
 
 ## 5. Final pre-submit check
 

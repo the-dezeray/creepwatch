@@ -8,8 +8,8 @@ CreepWatch asks a simple question of a dam's satellite record: *what could have 
 
 The primary case study is **Brumadinho Dam I**, which collapsed on **25 January 2019**. The model never saw a Brumadinho row during training, calibration or threshold selection.
 
-![CreepWatch causal replay dashboard](docs/screenshots/02-replay.png)
-*Causal replay at the 17 January 2019 decision date. Only passes up to that date are visible; P3 is Critical and its inverse-velocity zero-crossing window covers the actual collapse.*
+![CreepWatch causal replay workspace](docs/screenshots/02-replay.png)
+*Replay workspace at the final available pass (22 January 2019). P3, last observed on 17 January, is Critical at 0.78; its inverse-velocity zero-crossing window covers the actual collapse.*
 
 ---
 
@@ -39,8 +39,8 @@ Physics-based synthetic worlds are used for training, calibration and threshold 
 | Logistic regression (same features) | 0.658 | 0.348 | 0.194 | 0.052 |
 | **CreepWatch ensemble** | **0.788** | **0.550** | **0.158** | **0.021** |
 
-![CreepWatch backtest and synthetic benchmark](docs/screenshots/03-backtest.png)
-*The backtest panel: confirmed warnings, lead times, frozen-policy benchmark, calibration curve and event-level rates on held-out synthetic worlds.*
+![CreepWatch validation workspace](docs/screenshots/03-backtest.png)
+*Validation workspace: confirmed warnings and lead times, frozen-policy benchmark, calibration curve, event-level rates and feature importance.*
 
 At the frozen policy on the synthetic test worlds: **13.7%** of failure worlds produced a confirmed warning before the event, **39.7%** produced at least one Warning pass, **4.4%** of benign worlds produced a confirmed false warning, and the median lead time when confirmed was **14 days**. CreepWatch is a high-precision triage tool, not a guarantee: slow or quiet failures are often missed, exactly as the synthetic benchmark admits.
 
@@ -61,7 +61,7 @@ Sul Superior (4 points, 2017–2019) is scored with the frozen model but **no ou
    - **Critical** ≥ 0.59 with the same kinematic gate.
    - A point **confirms** a warning on **two consecutive usable passes** at Warning or Critical. Too little recent data gives **No call**, not a confident zero.
 
-The dashboard shows the full causal replay, evidence bars relative to synthetic benign ground, kinematic timing windows, the Brumadinho lead table, synthetic calibration/importance, and the Sul Superior external check.
+The front end is one desktop-style console inside a single window: a title bar, an icon tab strip (**Replay**, **Validation**, **Method**), a contextual document bar, and a bottom status bar. The Replay workspace shows the causal pass timeline, monitoring-point list and schematic, selected-point evidence and kinematic timing window, two annotated charts, and confirmed-warning milestones; Validation holds the lead table, benchmark, calibration and feature-importance charts plus the Sul Superior external check; Method holds the alert policy, formula and limits.
 
 ---
 
@@ -121,7 +121,7 @@ dev/
 - **Data:** Grebby, S., Sowter, A., Gluyas, J., Toll, D., Gee, D., Athab, A., & Girindran, R. (2020). *Additional Data for “Advanced analysis of satellite data reveals ground deformation precursors to the Brumadinho Tailings Dam collapse”.* Mendeley Data, V1. DOI [10.17632/pf9x7375vd.1](https://doi.org/10.17632/pf9x7375vd.1). Licence **CC BY 4.0**. Hashes in `data/raw/manifest.json`; details in `data/README.md`.
 - **Paper:** Grebby et al. (2021), *Communications Earth & Environment* 2, 2. DOI [10.1038/s43247-020-00079-2](https://doi.org/10.1038/s43247-020-00079-2).
 - **Methods:** Fukuzono (1985); Voight (1988); Carlà et al. (2017); the published Brumadinho inverse-velocity analysis.
-- **Code:** MIT (`LICENSE`). Chart.js is vendored under MIT (`site/vendor/Chart.js-LICENSE.md`). Manrope and JetBrains Mono are self-hosted under the SIL Open Font License (`site/fonts/OFL-*.txt`).
+- **Code:** MIT (`LICENSE`). Chart.js is vendored under MIT (`site/vendor/Chart.js-LICENSE.md`); Lucide icons are embedded as an inline sprite under the ISC licence (`site/vendor/LUCIDE-LICENSE.txt`). IBM Plex Sans and IBM Plex Mono are self-hosted under the SIL Open Font License (`site/fonts/OFL-*.txt`).
 - **Event:** Built for the Global Innovation League **Computational Science Challenge 2026**.
 
 See `docs/RESULTS.md` for the auto-generated results of the latest build.

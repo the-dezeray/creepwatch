@@ -42,7 +42,7 @@ Most retrospective studies pick the final acceleration phase by eye. Operators c
 - **Physics:** three causal smoothed-velocity definitions and inverse-velocity regressions (\(1/v\) against time; zero crossing at failure), with regression uncertainty windows.
 - **Synthetic worlds:** a vectorised simulation of tertiary creep, consolidation, steady creep, storm transients, decelerating creep, steps, outlier passes, AR noise and real rainfall patterns — 1,400 training worlds, 550 calibration, 550 test.
 - **ML:** scikit-learn `HistGradientBoostingClassifier` ensemble, scenario-level splits, Platt calibration, permutation importance, and threshold selection on calibration worlds only.
-- **Frontend:** a self-contained static dashboard (vanilla JS + vendored Chart.js + self-hosted fonts) with strict CSP, no backend, no trackers and no network calls at runtime.
+- **Frontend:** a self-contained, desktop-style monitoring console (title bar, icon tab strip, docked workspace, status bar) built with vanilla JS, vendored Chart.js, an inline Lucide icon sprite and self-hosted IBM Plex fonts. Strict CSP, no backend, no trackers and no network calls at runtime.
 - **Reproducibility:** one command `python -m creepwatch run` rebuilds synthetic data, model, benchmark, replays and `site/data.js`; 8 pytest checks cover causality, kinematics, policy and payload consistency.
 
 ## Challenges
@@ -67,10 +67,10 @@ Most retrospective studies pick the final acceleration phase by eye. Operators c
 
 ## Built with
 
-Python, numpy, pandas, scikit-learn, openpyxl, joblib, JavaScript, Chart.js, HTML/CSS, pytest, Git.
+Python, numpy, pandas, scikit-learn, openpyxl, joblib, JavaScript, Chart.js, Lucide icons, HTML/CSS, pytest, Git.
 
 ## Data and credits
 
-Data: Grebby et al. (2020), Mendeley Data, DOI 10.17632/pf9x7375vd.1, CC BY 4.0. Paper: Grebby et al. (2021), *Communications Earth & Environment* 2, 2. Code: MIT. Chart.js: MIT. Fonts: SIL OFL.
+Data: Grebby et al. (2020), Mendeley Data, DOI 10.17632/pf9x7375vd.1, CC BY 4.0. Paper: Grebby et al. (2021), *Communications Earth & Environment* 2, 2. Code: MIT. Chart.js: MIT. Lucide icons: ISC. Fonts: SIL OFL.
 
 **Research prototype only — not an operational warning system.**
